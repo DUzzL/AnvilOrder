@@ -125,15 +125,15 @@ public class EnchantmentSelectScreen extends Screen {
             boolean visible = slotY + ITEM_H > contentTop && slotY < contentBottom;
 
             s.checkbox.setY(slotY + 3);
-            s.checkbox.visible = visible;
+            s.checkbox.setVisible(visible);
             if (s.slider != null) {
                 s.slider.setY(slotY + 3);
-                s.slider.visible = visible;
+                s.slider.setVisible(visible);
             }
         }
     }
 
-    @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float d) {
+    @Override public void extractRenderState(GuiGraphicsExtractor g) {
         int cb = panelY + panelH;
         int selectedCount = (int) slots.stream().filter(s -> s.on).count();
 
@@ -183,7 +183,7 @@ public class EnchantmentSelectScreen extends Screen {
         }
 
         for (AbstractWidget widget : slotWidgets) {
-            if (widget.visible) widget.extractRenderState(g, mx, my, d);
+            if (widget.isVisible()) widget.extractRenderState(g);
         }
         g.disableScissor();
 
@@ -201,7 +201,7 @@ public class EnchantmentSelectScreen extends Screen {
                 Component.translatable("text.anvilorder.calculating"),
                 panelX + PW / 2, footerTop + 4, 0xFFFF55);
 
-        super.extractRenderState(g, mx, my, d);
+        super.extractRenderState(g);
     }
 
     private boolean hasSelectedConflict(EnchantSlot slot) {
@@ -372,7 +372,7 @@ class IncompatibleEnchantmentsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float d) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
         int midX = this.width / 2;
         int midY = this.height / 2;
         g.fill(midX - 152, midY - 48, midX + 152, midY + 54, 0xE0080A0D);
@@ -383,7 +383,7 @@ class IncompatibleEnchantmentsScreen extends Screen {
         g.centeredText(Minecraft.getInstance().font, this.title, midX, midY - 9, 0xFFFF7777);
         g.centeredText(Minecraft.getInstance().font, Component.literal("Choose a compatible combination to continue."),
                 midX, midY + 5, 0xFFB8B8C0);
-        super.extractRenderState(g, mx, my, d);
+        super.extractRenderState(g);
     }
 
     @Override
