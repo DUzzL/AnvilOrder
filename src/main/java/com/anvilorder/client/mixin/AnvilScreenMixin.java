@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AnvilScreen.class)
 public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
 
-    // AnvilScreen in MC 26.3 takes 3 args; ItemCombinerScreen wants 4.
+    // AnvilScreen in MC 26.4 takes 3 args; ItemCombinerScreen wants 4.
     // Supply the well-known anvil background texture identifier.
     private static final Identifier ANVIL_LOCATION = Identifier.withDefaultNamespace("textures/gui/container/anvil.png");
 
@@ -133,14 +133,14 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
     }
 
     @Inject(method = "extractBackground", at = @At("HEAD"))
-    private void anvilorder$extractBackgroundHead(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void anvilorder$extractBackgroundHead(GuiGraphicsExtractor extractor, CallbackInfo ci) {
         // Force split layout every frame BEFORE the anvil renders
         applySplitLayout();
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
-    private void anvilorder$extractBackground(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        guidePanel.render(extractor, mouseX, mouseY, delta);
+    private void anvilorder$extractBackground(GuiGraphicsExtractor extractor, CallbackInfo ci) {
+        guidePanel.render(extractor, extractor.mouseX(), extractor.mouseY(), 0.0F);
     }
 
     @Override
