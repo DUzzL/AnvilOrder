@@ -1,29 +1,26 @@
-# AnvilOrder für Minecraft 26.4
+# AnvilOrder für Minecraft 26.4 und 26.4.1
 
 ## Installation
-- Minecraft Java Edition 26.4
+- Minecraft Java Edition 26.4 oder 26.4.1
 - Fabric Loader 0.20.1 oder neuer
-- Fabric API 0.169.2+26.4 (passend zu Minecraft 26.4)
+- Fabric API passend zur Minecraft-Version (0.170.0+26.4.1 für 26.4.1)
 - Java 25 oder neuer
 
-Die Datei `anvilorder-1.0.2+26.4.jar` zusammen mit Fabric API in den `mods`-Ordner legen. Die alte AnvilOrder-JAR ersetzen. Der Mod läuft auf dem Client.
+Die Datei `anvilorder-1.0.3+26.4.1.jar` zusammen mit Fabric API in den `mods`-Ordner legen. Die alte AnvilOrder-JAR ersetzen. Der Mod läuft auf dem Client.
 
 ## Änderungen
-- Minecraft-Zielversion auf 26.4 aktualisiert, einschließlich Test-Mod.
-- Fabric Loader auf 0.20.1 und Fabric API auf 0.169.2+26.4 aktualisiert.
-- Loom auf 1.19.7 und Gradle auf 9.8.2 aktualisiert (Loom 1.17.x kann die 26.4-Metadaten nicht lesen).
-- Anpassung an die neue Render-API: `extractRenderState` und `extractBackground` erhalten keine Mausposition und kein Delta mehr (Mausposition über `GuiGraphicsExtractor.mouseX()/mouseY()`); Sichtbarkeit von Widgets über `setVisible`/`isVisible`. Der Anvil-Mixin wurde entsprechend angepasst.
+- Läuft jetzt auf Minecraft 26.4 und 26.4.1 (`"minecraft": "~26.4"`). Version 1.0.2+26.4 verlangte exakt 26.4 und wurde von Fabric Loader auf 26.4.1 abgelehnt.
+- Gebaut gegen Minecraft 26.4.1 und Fabric API 0.170.0+26.4.1. Der Code ist unverändert.
 
 ## Prüfung
-`gradlew build` und `gradlew runClientGameTest` mit Java 25 erfolgreich.
+`gradlew build` und `gradlew runClientGameTest` mit Java 25 gegen Minecraft 26.4.1 erfolgreich.
 8 Unit-Tests erfolgreich. Clienttest: Amboss-Mixin (echter `AnvilScreen`), Verzauberungsauswahl, Sweeping-Edge-Levelregler und Scrollleisten-Eingabe erfolgreich.
 
-Die Verzauberungsdaten (Kosten, maximale Level, Ausschlussgruppen) wurden für 26.4 nicht erneut mit Vanilla verglichen. Kein umfassender Test mit anderen Mods oder auf Multiplayer-Servern.
+Die Verzauberungsdaten (Kosten, maximale Level, Ausschlussgruppen) wurden für 26.4.1 nicht erneut mit Vanilla verglichen. Kein umfassender Test mit anderen Mods oder auf Multiplayer-Servern.
 
 ## Quellen
-- https://meta.fabricmc.net/v2/versions/loader/26.4
+- https://meta.fabricmc.net/v2/versions/loader/26.4.1
 - https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml
-- https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml
 - https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
 
 Der Quellcode basiert auf DUzzL/AnvilOrder.
