@@ -7,7 +7,11 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.anvilorder.solver.CombineStep;
 import com.anvilorder.solver.SolverResult;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -32,6 +36,8 @@ public class EnchantmentSelectScreenClientTest implements FabricClientGameTest {
             });
             context.waitForScreen(AnvilScreen.class);
             context.waitTicks(2);
+            context.runOnClient(client -> assertSlotWidgetsFollowLeftPos((AnvilScreen) client.gui.screen()));
+            context.takeScreenshot("anvilorder-anvil-split-layout");
             context.runOnClient(client -> {
                 AnvilGuidePanel panel = new AnvilGuidePanel();
                 panel.width = 200;
@@ -90,6 +96,44 @@ public class EnchantmentSelectScreenClientTest implements FabricClientGameTest {
             });
             context.waitTick();
             context.takeScreenshot("anvilorder-sweeping-edge-level-3");
+        }
+    }
+
+    /** Slot widgets must move with the shifted anvil background, otherwise items render beside their slots. */
+    @SuppressWarnings("unchecked")
+    private static void assertSlotWidgetsFollowLeftPos(AnvilScreen screen) {
+        try {
+            Field leftPosField = AbstractContainerScreen.class.getDeclaredField("leftPos");
+            leftPosField.setAccessible(true);
+            int leftPos = leftPosField.getInt(screen);
+            if (leftPos >= (screen.width - 176) / 2) {
+                throw new AssertionError("Anvil GUI was not moved into the left half (leftPos=" + leftPos + ")");
+            }
+
+            Field groupsField = AbstractContainerScreen.class.getDeclaredField("slotGroups");
+            groupsField.setAccessible(true);
+            Field slotsField = SlotGroup.class.getDeclaredField("slots");
+            slotsField.setAccessible(true);
+            Field slotField = SlotWidget.class.getDeclaredField("slot");
+            slotField.setAccessible(true);
+
+            int checked = 0;
+            for (SlotGroup group : (List<SlotGroup>) groupsField.get(screen)) {
+                for (SlotWidget widget : (List<SlotWidget>) slotsField.get(group)) {
+                    Slot slot = (Slot) slotField.get(widget);
+                    int expectedX = leftPos + slot.x - 1;
+                    if (widget.getX() != expectedX) {
+                        throw new AssertionError("Slot widget at x=" + widget.getX()
+                                + " does not match anvil background (expected x=" + expectedX + ")");
+                    }
+                    checked++;
+                }
+            }
+            if (checked == 0) {
+                throw new AssertionError("No anvil slot widgets found");
+            }
+        } catch (ReflectiveOperationException exception) {
+            throw new AssertionError("Could not inspect anvil slot widgets", exception);
         }
     }
 

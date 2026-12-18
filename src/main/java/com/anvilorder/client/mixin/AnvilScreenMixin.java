@@ -52,7 +52,13 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
         int screenW = this.width;
         int halfW = screenW / 2;
         // Center anvil+inventory in the left half
-        this.leftPos = (halfW - this.imageWidth) / 2;
+        int newLeftPos = (halfW - this.imageWidth) / 2;
+        if (this.leftPos != newLeftPos) {
+            this.leftPos = newLeftPos;
+            // Since MC 26.4 slots are SlotWidgets whose screen positions are baked in
+            // during init(); move them along with the shifted background.
+            this.updateScreenPositions();
+        }
 
         // Panel fills the right half
         guidePanel.x = halfW + 6;
